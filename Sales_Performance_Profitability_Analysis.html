@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sales Performance & Profitability Analysis</title>
+<style>
+:root { color-scheme: light; }
+body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #1f2d2a; max-width: 900px; margin: 40px auto; padding: 0 30px; background: #ffffff; }
+h1 { color: #2f5d50; font-size: 26pt; margin-bottom: 4px; }
+h2 { color: #2f5d50; border-bottom: 2px solid #9fb8ae; padding-bottom: 4px; margin-top: 36px; font-size: 16pt; }
+h3 { color: #4f7a6c; font-size: 12.5pt; margin-top: 22px; }
+.cover { text-align: center; padding: 120px 0 60px 0; page-break-after: always; }
+.cover .sub { font-size: 14pt; color: #4f7a6c; margin-top: 8px; }
+.cover .meta { margin-top: 60px; font-size: 11pt; color: #1f2d2a; }
+.toc-note { color: #4f7a6c; font-style: italic; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0 6px 0; font-size: 10.5pt; }
+th { background: #2f5d50; color: #ffffff; text-align: left; padding: 6px 8px; }
+td { border: 1px solid #c9d8d2; padding: 6px 8px; }
+tr:nth-child(even) td { background: #eef4f1; }
+.caption { font-size: 9.5pt; color: #4f7a6c; font-style: italic; margin-bottom: 18px; }
+.figure { border: 1px dashed #9fb8ae; background: #f4f8f6; padding: 40px 12px; text-align: center; color: #4f7a6c; margin: 12px 0 4px 0; }
+pre { background: #eef4f1; border-left: 4px solid #2f5d50; padding: 10px 12px; font-family: Consolas, monospace; font-size: 9.5pt; white-space: pre-wrap; }
+.note { background: #eef4f1; padding: 10px 14px; border-left: 4px solid #9fb8ae; }
+@media print {
+  body { margin: 0; padding: 0; max-width: none; }
+  h2 { page-break-after: avoid; }
+  .figure, table, pre { page-break-inside: avoid; }
+  @page { size: A4; margin: 2cm; @bottom-center { content: "Page " counter(page); } }
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Sales Performance &amp; Profitability Analysis</h1>
+  <div class="sub">Power BI Business Intelligence Portfolio Project</div>
+  <div class="meta">
+    <p><strong>Author:</strong> Reema Alharbi<br>
+    <strong>Email:</strong> Remahamdan11@gmail.com<br>
+    <strong>Report date:</strong> December 2026</p>
+  </div>
+</div>
+
+<h2>1. Executive Summary</h2>
+<p>This report analyses a synthetic sales dataset of 1,500 transaction records covering January 2025 to October 2026. The analysis was built in Power BI and presented across four interactive dashboards: Sales Overview, Profitability Analysis, Salesperson and Regional Performance, and Sales Trends and Targets. All monetary values are in Saudi Riyal (SAR).</p>
+<p>Across the period, net sales reached 3.03M SAR, total profit reached 934.14K SAR, and total cost reached 2.09M SAR. The overall profit margin is 30.84%. The business achieved 16.17% of its sales target against a total target of 18.73M SAR, which indicates that sales are well below target across all regions.</p>
+<p>Electronics generates the largest share of sales (59.64%), while Office Supplies contributes only about 1.5% of sales despite having the highest profit margin among categories. The South region leads in sales and target achievement, and the West region has the lowest achievement (13.70%). The report recommends investigating the causes of Office Supplies' low sales volume and reviewing target-setting and regional performance gaps.</p>
+
+<h2>2. Project Overview</h2>
+<p>The project demonstrates the end-to-end development of a Power BI reporting solution: data preparation, data modelling, DAX measure creation, and dashboard design. It is intended as a portfolio piece that shows how sales, cost, profit, and target data can be translated into decision-support dashboards.</p>
+
+<h2>3. Business Problem</h2>
+<p>Sales leadership needs a clear view of how revenue, profitability, and target achievement vary by product category, region, sales channel, and salesperson. Without a consolidated view, it is difficult to identify where sales underperform targets, which categories contribute most to profit, and where follow-up action is required.</p>
+
+<h2>4. Project Objectives</h2>
+<table>
+  <tr><th>Objective</th><th>Description</th></tr>
+  <tr><td>Monitor sales performance</td><td>Track total sales, orders, and trends over time.</td></tr>
+  <tr><td>Assess profitability</td><td>Measure profit and profit margin by category, channel, and salesperson.</td></tr>
+  <tr><td>Evaluate target achievement</td><td>Compare actual sales with monthly targets by region and period.</td></tr>
+  <tr><td>Support decisions</td><td>Provide interactive filters (Region, Year-Month, Salesperson) for drill-down analysis.</td></tr>
+</table>
+
+<h2>5. Dataset Description</h2>
+<p>The dataset is a synthetic sales dataset created in Excel for this educational and portfolio project. It was prepared to simulate a realistic business environment. It was not downloaded from Kaggle and was not obtained from an actual company.</p>
+<p>The dataset contains 1,500 records in the Sales_Data table. Key fields include Order_ID, Product_ID, Category, Region, Sales_Channel, Salesperson, Net_Sales, Total_Cost, and Profit. Supporting tables include Products (Product_ID, Product_Name, Category, Unit_Cost, Unit_Price) and Monthly_Targets (Month, Region, Sales_Target).</p>
+
+<h2>6. Data Cleaning and Preparation</h2>
+<p><em>[To be confirmed by author: list the specific Power Query steps applied (for example, Trim, Clean, missing-value handling, duplicate removal on Order_ID, and data type validation) and the number of records affected at each step.]</em></p>
+
+<h2>7. Data Modelling</h2>
+<p>The data model consists of the Sales_Data fact table and supporting dimension and calendar tables, including Products, Monthly_Targets, DateTable, Dim_Region, and Dim_Month. Relationships are shown in the data model diagram below.</p>
+<div class="figure">[Insert image: 1.png, data model diagram]</div>
+<p class="caption">Figure 1. Data model diagram.</p>
+
+<h2>8. DAX Measures and Calculations</h2>
+<p>The following measures were used across the dashboards:</p>
+<pre>Total Sales = SUM(Sales_Data[Net_Sales])
+Total Cost = SUM(Sales_Data[Total_Cost])
+Total Profit = SUM(Sales_Data[Profit])
+Total Orders = DISTINCTCOUNT(Sales_Data[Order_ID])
+Profit Margin = DIVIDE([Total Profit], [Total Sales], 0)
+Total Target = SUM(Monthly_Targets[Sales_Target])
+Target Achievement % = DIVIDE([Total Sales], [Total Target], 0)</pre>
+<p>Measures use DIVIDE with a zero fallback to avoid division errors. Target Achievement % is calculated from full-precision values, so displayed rounded figures may differ slightly from manual calculations.</p>
+
+<h2>9. Dashboard Development and Analysis</h2>
+
+<h3>9.1 Sales Overview</h3>
+<div class="figure">[Insert image: 2.png, Sales Overview dashboard]</div>
+<p class="caption">Figure 2. Sales Overview dashboard.</p>
+<table>
+  <tr><th>Category</th><th>Sales (SAR)</th><th>Share of sales</th></tr>
+  <tr><td>Electronics</td><td>1.81M</td><td>59.64%</td></tr>
+  <tr><td>Furniture</td><td>1.02M</td><td>33.73%</td></tr>
+  <tr><td>Accessories</td><td>0.15M</td><td>5.09%</td></tr>
+  <tr><td>Office Supplies</td><td>46,876.05</td><td>approx. 1.55%</td></tr>
+</table>
+<p>Electronics is the dominant category by sales volume. Office Supplies records the lowest sales of the four categories.</p>
+
+<h3>9.2 Profitability Analysis</h3>
+<div class="figure">[Insert image: 3.png, Profitability Analysis dashboard]</div>
+<p class="caption">Figure 3. Profitability Analysis dashboard.</p>
+<p>Category profit margins, as read from the dashboard, are approximately 58% for Office Supplies, 45% for Accessories, 36% for Furniture, and 26% for Electronics. Electronics has the largest sales base but the lowest margin, so its contribution to profit is driven by volume. Channel profit is approximately 0.46M SAR for Online, 0.33M SAR for Retail, and 0.15M SAR for Wholesale.</p>
+
+<h3>9.3 Salesperson and Regional Performance</h3>
+<div class="figure">[Insert image: 4.png, Salesperson and Regional Performance dashboard]</div>
+<p class="caption">Figure 4. Salesperson and Regional Performance dashboard.</p>
+<p>Total profit by salesperson ranges from approximately 141K SAR (Khalid H.) to 169K SAR (Sara A.). Individual profit margins fall within a narrow band of roughly 30% to 32%. A group labelled "Unknown" shows 0.065K SAR profit and 100.80 SAR in sales, which gives a 64.11% margin. This group represents a very small share of sales and should be treated as a data-quality item, since blank or unassigned salesperson records require review.</p>
+<p>By region, South leads with 0.89M SAR in sales, followed by East (0.74M), North (0.70M), and West (0.69M). Target achievement is highest in South (18.53%) and lowest in West (13.70%).</p>
+
+<h3>9.4 Sales Trends and Targets</h3>
+<div class="figure">[Insert image: 5.png, Sales Trends and Targets dashboard]</div>
+<p class="caption">Figure 5. Sales Trends and Targets dashboard.</p>
+<p>Total target for the period is 18.73M SAR against total sales of 3.03M SAR, giving an overall achievement of 16.17%. Monthly sales range from roughly 0.08M to 0.23M SAR (values read from the chart, so approximate), and monthly profit ranges from approximately 28K to 68K SAR. The peak profit month is April 2025, and the lowest is February 2026. Because sales and target are plotted on separate axes, the chart does not allow a precise month-by-month comparison against target; the overall achievement figure is the reliable measure.</p>
+
+<h2>10. Key Business Insights</h2>
+<p>Sales are concentrated in one category: Electronics accounts for close to 60% of sales. Profit margin varies considerably by category, so volume and profitability do not move together. Office Supplies has the highest margin but very low sales, which suggests an untapped opportunity. Regional performance is uneven, with West trailing other regions on target achievement. Overall, achievement of 16.17% indicates that either targets were set significantly above realistic levels or sales execution fell short; the data alone cannot determine which.</p>
+
+<h2>11. Business Recommendations</h2>
+<p>First, investigate the reasons behind the relatively low sales of the Office Supplies category, including product range, pricing, visibility, and channel coverage, and explore opportunities to improve its performance given its strong margin. Second, review the target-setting methodology, since achievement is low in every region and month. Third, examine the West region's sales approach to understand the gap relative to South. Fourth, review and assign the records currently grouped as "Unknown" salesperson so that performance reporting is complete.</p>
+
+<h2>12. Tools and Technologies</h2>
+<table>
+  <tr><th>Tool</th><th>Purpose</th></tr>
+  <tr><td>Microsoft Excel</td><td>Creation of the synthetic dataset</td></tr>
+  <tr><td>Power Query</td><td>Data preparation and cleaning</td></tr>
+  <tr><td>Power BI</td><td>Data modelling, DAX measures, and dashboards</td></tr>
+  <tr><td>DAX</td><td>Calculation of KPIs and ratios</td></tr>
+</table>
+
+<h2>13. Project Outcome and Conclusion</h2>
+<p>The project delivers four interactive Power BI dashboards that report on sales, profitability, salesperson and regional performance, and target achievement for 1,500 synthetic transactions from January 2025 to October 2026. Headline results are net sales of 3.03M SAR, profit of 934.14K SAR, a profit margin of 30.84%, and target achievement of 16.17%. The analysis highlights Electronics' dependence, the low contribution of Office Supplies, and the regional and target gaps that warrant follow-up.</p>
+
+<h2>Appendix: Data Model Reference</h2>
+<div class="figure">[Insert image: 1.png, data model diagram, if not already shown in Section 7]</div>
+
+</body>
+</html>
